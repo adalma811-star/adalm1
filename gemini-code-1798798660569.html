@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أذكار الله - السبحة الإلكترونية</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --primary: #00e676;
+            --primary-glow: rgba(0, 230, 118, 0.35);
+            --accent: #ff9800;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            user-select: none;
+        }
+
+        header {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #2c2c2c;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .stats-bar {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            justify-content: space-between;
+            background: var(--card-bg);
+            padding: 12px 18px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #2e2e2e;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item strong {
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .tabs {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid #333;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .section {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section.active {
+            display: flex;
+        }
+
+        /* السبحة الإلكترونية */
+        .zikr-selector {
+            width: 100%;
+            padding: 12px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid #333;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .tasbih-circle {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #242424 0%, #161616 100%);
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 25px var(--primary-glow), inset 0 0 15px var(--primary-glow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.08s ease;
+            margin-bottom: 25px;
+        }
+
+        .tasbih-circle:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 35px var(--primary-glow);
+        }
+
+        .tasbih-count {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .tasbih-label {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            background: #2c2c2c;
+            color: #ff5252;
+            border: 1px solid #ff5252;
+        }
+
+        .btn-goal {
+            background: #2c2c2c;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        /* بطاقات الأذكار */
+        .zikr-card {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid #2e2e2e;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s, opacity 0.2s;
+        }
+
+        .zikr-card.done {
+            border-color: var(--primary);
+            opacity: 0.55;
+        }
+
+        .zikr-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+
+        .zikr-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .zikr-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .zikr-badge {
+            background: var(--primary);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>أذكار الله</h1>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span>الهدف الحالي</span>
+            <strong id="goalDisplay">33</strong>
+        </div>
+        <div class="stat-item">
+            <span>المجموع الكلي</span>
+            <strong id="totalDisplay">0</strong>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tasbih', this)">السبحة الإلكترونية</button>
+        <button class="tab-btn" onclick="switchTab('morning', this)">أذكار الصباح</button>
+        <button class="tab-btn" onclick="switchTab('evening', this)">أذكار المساء</button>
+    </div>
+
+    <!-- قسم السبحة -->
+    <div id="tasbih" class="section active">
+        <select id="zikrSelect" class="zikr-selector" onchange="changeZikr()">
+            <option value="سبحان الله">سبحان الله</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="لا إله إلا الله">لا إله إلا الله</option>
+            <option value="أستغفر الله العظيم">أستغفر الله العظيم</option>
+            <option value="اللهم صل وسلم على نبينا محمد">اللهم صل وسلم على نبينا محمد</option>
+            <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+        </select>
+
+        <div class="tasbih-circle" onclick="incrementCount()">
+            <div class="tasbih-count" id="currentCount">0</div>
+            <div class="tasbih-label" id="currentZikrLabel">سبحان الله</div>
+        </div>
+
+        <div class="controls">
+            <button class="ctrl-btn btn-reset" onclick="resetCurrent()">تصفير العداد</button>
+            <button class="ctrl-btn btn-goal" onclick="cycleGoal()">تغيير الهدف (33 / 100 / ∞)</button>
+        </div>
+    </div>
+
+    <!-- قسم أذكار الصباح -->
+    <div id="morning" class="section"></div>
+
+    <!-- قسم أذكار المساء -->
+    <div id="evening" class="section"></div>
+
+    <script>
+        const goals = [33, 100, 0]; // 0 تعني مفتوح
+        let state = JSON.parse(localStorage.getItem('azkar_app_state')) || {
+            count: 0,
+            total: 0,
+            goalIndex: 0,
+            selectedZikr: 'سبحان الله'
+        };
+
+        const morningAzkar = [
+            { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1 },
+            { text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.", target: 1 },
+            { text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.", target: 3 },
+            { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", target: 3 },
+            { text: "سبحان الله وبحمده.", target: 100 }
+        ];
+
+        const eveningAzkar = [
+            { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", target: 1 },
+            { text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.", target: 1 },
+            { text: "أعوذ بكلمات الله التامات من شر ما خلق.", target: 3 },
+            { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", target: 3 },
+            { text: "أستغفر الله وأتوب إليه.", target: 100 }
+        ];
+
+        function saveState() {
+            localStorage.setItem('azkar_app_state', JSON.stringify(state));
+        }
+
+        function updateUI() {
+            document.getElementById('currentCount').textContent = state.count;
+            document.getElementById('totalDisplay').textContent = state.total;
+            document.getElementById('currentZikrLabel').textContent = state.selectedZikr;
+            document.getElementById('zikrSelect').value = state.selectedZikr;
+            const g = goals[state.goalIndex];
+            document.getElementById('goalDisplay').textContent = g === 0 ? '∞' : g;
+        }
+
+        function incrementCount() {
+            state.count++;
+            state.total++;
+            if (navigator.vibrate) navigator.vibrate(25);
+
+            const currentGoal = goals[state.goalIndex];
+            if (currentGoal > 0 && state.count === currentGoal) {
+                if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+            }
+            saveState();
+            updateUI();
+        }
+
+        function resetCurrent() {
+            state.count = 0;
+            saveState();
+            updateUI();
+        }
+
+        function cycleGoal() {
+            state.goalIndex = (state.goalIndex + 1) % goals.length;
+            saveState();
+            updateUI();
+        }
+
+        function changeZikr() {
+            state.selectedZikr = document.getElementById('zikrSelect').value;
+            state.count = 0;
+            saveState();
+            updateUI();
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function renderAzkar(list, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            list.forEach((item) => {
+                let remaining = item.target;
+                const card = document.createElement('div');
+                card.className = 'zikr-card';
+                card.innerHTML = `
+                    <div class="zikr-text">${item.text}</div>
+                    <div class="zikr-footer">
+                        <span class="zikr-note">اضغط للتسبيح</span>
+                        <span class="zikr-badge">${remaining}</span>
+                    </div>
+                `;
+                card.onclick = () => {
+                    if (remaining > 0) {
+                        remaining--;
+                        state.total++;
+                        saveState();
+                        updateUI();
+                        if (navigator.vibrate) navigator.vibrate(20);
+                        card.querySelector('.zikr-badge').textContent = remaining === 0 ? 'تم ✓' : remaining;
+                        if (remaining === 0) card.classList.add('done');
+                    }
+                };
+                container.appendChild(card);
+            });
+        }
+
+        updateUI();
+        renderAzkar(morningAzkar, 'morning');
+        renderAzkar(eveningAzkar, 'evening');
+    </script>
+</body>
+</html>
